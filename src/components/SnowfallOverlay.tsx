@@ -10,20 +10,20 @@ interface Flake {
   isGold: boolean;
 }
 
-const FLAKES: Flake[] = Array.from({ length: 22 }, (_, i) => ({
+const FLAKES: Flake[] = Array.from({ length: 30 }, (_, i) => ({
   id: i,
-  left: `${(i * 4.7 + (i % 3) * 2.1) % 98}%`,
-  size: 5 + (i % 4) * 2.5,
-  duration: `${11 + (i % 6) * 2.4}s`,
-  delay: `${-(i * 1.3)}s`,
-  opacity: 0.3 + (i % 4) * 0.14,
-  isGold: i % 5 === 0,
+  left: `${(i * 3.4 + (i % 5) * 1.9) % 98}%`,
+  size: 4.5 + (i % 4) * 2.2,
+  duration: `${10 + (i % 7) * 2.2}s`,
+  delay: `${-(i * 1.15)}s`,
+  opacity: 0.35 + (i % 4) * 0.14,
+  isGold: i % 4 === 0,
 }));
 
 export const SnowfallOverlay: React.FC = () => {
   return (
     <div
-      className="fixed inset-0 pointer-events-none overflow-hidden z-0"
+      className="fixed inset-0 pointer-events-none overflow-hidden z-[1]"
       aria-hidden="true"
     >
       {FLAKES.map((flake) => (
@@ -37,11 +37,11 @@ export const SnowfallOverlay: React.FC = () => {
             animationDuration: flake.duration,
             animationDelay: flake.delay,
             backgroundColor: flake.isGold
-              ? `rgba(217, 119, 6, ${flake.opacity * 0.65})`
-              : `rgba(255, 255, 255, ${flake.opacity + 0.25})`,
+              ? `rgba(217, 119, 6, ${flake.opacity * 0.7})`
+              : `rgba(255, 255, 255, ${Math.min(0.95, flake.opacity + 0.35)})`,
             boxShadow: flake.isGold
-              ? '0 0 6px rgba(217, 119, 6, 0.25)'
-              : '0 0 5px rgba(226, 214, 192, 0.7)',
+              ? '0 0 8px rgba(217, 119, 6, 0.32)'
+              : '0 0 6px rgba(212, 198, 173, 0.75)',
           }}
         />
       ))}

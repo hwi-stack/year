@@ -18,7 +18,7 @@ export const TopBar: React.FC<TopBarProps> = ({
   onOpenAdmin,
 }) => {
   return (
-    <header className="sticky top-0 z-30 bg-[#FFFDF9]/95 backdrop-blur-md border-b border-[#E8DFCE]">
+    <header className="sticky top-0 z-30 bg-[#FFFDF9]/88 backdrop-blur-md border-b border-[#E5D5B8]/90 shadow-[0_1px_12px_-4px_rgba(120,90,40,0.08)]">
       <div className="max-w-[1400px] mx-auto px-4 sm:px-8 h-14 flex items-center justify-between gap-4 lg:gap-8">
         {/* Zone 1: Single-line event brand wordmark */}
         <button

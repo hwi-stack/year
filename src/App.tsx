@@ -39,7 +39,11 @@ import {
 import {
   playCelebrationFanfare,
   playDigitRevealSound,
+  playSpinTick,
 } from './utils/sound';
+
+const STAGE_BACKDROP_IMAGE =
+  '/src/assets/images/christmas_stage_backdrop_1796097523662.jpg';
 
 const STORAGE_KEY = 'suwon_rehab_raffle_2026_v1';
 
@@ -89,6 +93,7 @@ export default function App() {
   );
 
   const revealTimersRef = useRef<number[]>([]);
+  const spinTickIntervalRef = useRef<number | null>(null);
   const soundEnabledRef = useRef(soundEnabled);
   soundEnabledRef.current = soundEnabled;
 
@@ -230,6 +235,10 @@ export default function App() {
   const clearRevealTimers = useCallback(() => {
     revealTimersRef.current.forEach((timerId) => window.clearTimeout(timerId));
     revealTimersRef.current = [];
+    if (spinTickIntervalRef.current !== null) {
+      window.clearInterval(spinTickIntervalRef.current);
+      spinTickIntervalRef.current = null;
+    }
   }, []);
 
   useEffect(() => {
@@ -258,10 +267,14 @@ export default function App() {
         return next;
       });
 
+      // Rhythmic rolling tick while any digit is spinning
+      spinTickIntervalRef.current = window.setInterval(() => {
+        playSpinTick(soundEnabledRef.current);
+      }, 95);
+
       const initialSpinMs = 600;
 
-      // Step 1 (Ones digit, e.g. '8' in '098') locks in first, then +2s per digit
-      // Firework sound plays only upon completion
+      // Step 1..N (e.g. '1' -> +2s '7' -> +2s '0'): EVERY digit plays its reveal chime
       for (let step = 1; step <= digitCount; step += 1) {
         const delayMs = initialSpinMs + (step - 1) * 2000;
         const timerId = window.setTimeout(() => {
@@ -273,12 +286,21 @@ export default function App() {
             return next;
           });
 
+          // Play ascending chime for EVERY revealed digit (1st, 2nd, AND 3rd!)
+          playDigitRevealSound(step, soundEnabledRef.current);
+
           if (step === digitCount) {
+            if (spinTickIntervalRef.current !== null) {
+              window.clearInterval(spinTickIntervalRef.current);
+              spinTickIntervalRef.current = null;
+            }
             setJustCompletedSlotIds(slotIds);
             setCelebrationTrigger((c) => c + 1);
-            playCelebrationFanfare(soundEnabledRef.current);
-          } else {
-            playDigitRevealSound(step, soundEnabledRef.current);
+
+            const fanfareTimer = window.setTimeout(() => {
+              playCelebrationFanfare(soundEnabledRef.current);
+            }, 110);
+            revealTimersRef.current.push(fanfareTimer);
           }
         }, delayMs);
 
@@ -658,7 +680,27 @@ export default function App() {
   ]);
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FBF7EF] text-[#1F1B16] relative">
+    <div className="min-h-screen flex flex-col bg-[#FBF6EC] text-[#1F1B16] relative">
+      {/* Professional Warm Winter Christmas Stage Backdrop */}
+      <div
+        className="fixed inset-0 z-0 pointer-events-none select-none overflow-hidden"
+        aria-hidden="true"
+      >
+        <img
+          src={STAGE_BACKDROP_IMAGE}
+          alt=""
+          referrerPolicy="no-referrer"
+          className="w-full h-full object-cover object-center opacity-85"
+        />
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              'radial-gradient(ellipse 74% 72% at 50% 52%, rgba(255, 253, 248, 0.88) 30%, rgba(253, 249, 240, 0.56) 75%, rgba(251, 245, 232, 0.28) 100%)',
+          }}
+        />
+      </div>
+
       <SnowfallOverlay />
       <CelebrationCanvas triggerKey={celebrationTrigger} />
 

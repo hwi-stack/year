@@ -175,16 +175,16 @@ export const DrawStage: React.FC<DrawStageProps> = ({
     return (
       <div
         key={slot.slotId}
-        className={`relative flex flex-col justify-between rounded-2xl bg-white transition-all duration-300 ${
+        className={`relative flex flex-col justify-between rounded-2xl bg-white/95 backdrop-blur-xs transition-all duration-300 ${
           size === 'lg' ? 'p-4 sm:p-5' : 'p-3.5 sm:p-4'
         } ${isJustFinished ? 'animate-winner-glow' : ''} ${
           isSelected
-            ? 'border-2 border-[#B91C1C] bg-[#FFF8F6] shadow-[0_8px_24px_-6px_rgba(185,28,28,0.18)]'
+            ? 'border-2 border-[#B91C1C] bg-[#FFF8F6]/95 shadow-[0_8px_24px_-6px_rgba(185,28,28,0.2)]'
             : isSlotComplete
-              ? 'border-2 border-[#D97706]/60 shadow-[0_6px_20px_-6px_rgba(180,83,9,0.13)]'
+              ? 'border-2 border-[#D97706]/65 shadow-[0_8px_24px_-6px_rgba(180,83,9,0.16)]'
               : isSlotRevealing
-                ? 'border-2 border-[#B91C1C]/55 shadow-[0_8px_24px_-6px_rgba(185,28,28,0.16)]'
-                : 'border border-[#E8DFCE] shadow-sm'
+                ? 'border-2 border-[#B91C1C]/60 shadow-[0_8px_26px_-6px_rgba(185,28,28,0.18)]'
+                : 'border border-[#E5D8C1] shadow-[0_4px_16px_-6px_rgba(92,72,40,0.08)]'
         }`}
       >
         {/* Top Row: Checkbox + Prize Name + Redraw Indicator */}

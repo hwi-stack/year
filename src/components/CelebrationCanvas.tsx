@@ -28,6 +28,7 @@ const FESTIVE_COLORS = [
   '#166534', // Evergreen Pine
   '#15803D', // Spruce Green
   '#FDE68A', // Champagne Sparkle
+  '#FFFFFF', // Bright Snow Shimmer
 ];
 
 export const CelebrationCanvas: React.FC<CelebrationCanvasProps> = ({
@@ -60,34 +61,35 @@ export const CelebrationCanvas: React.FC<CelebrationCanvasProps> = ({
     const w = canvas.width;
     const h = canvas.height;
 
-    // Spawn bursts from left, center-top, and right for stage celebration feel
+    // Spawn festive confetti from 5 spread origins across the stage
     const origins = [
-      { x: w * 0.22, y: h * 0.35 },
-      { x: w * 0.5, y: h * 0.24 },
-      { x: w * 0.78, y: h * 0.35 },
+      { x: w * 0.14, y: h * 0.36, count: 38 },
+      { x: w * 0.32, y: h * 0.26, count: 44 },
+      { x: w * 0.5, y: h * 0.2, count: 64 },
+      { x: w * 0.68, y: h * 0.26, count: 44 },
+      { x: w * 0.86, y: h * 0.36, count: 38 },
     ];
 
     const newParticles: Particle[] = [];
-    origins.forEach((origin, originIdx) => {
-      const count = originIdx === 1 ? 56 : 42;
-      for (let i = 0; i < count; i += 1) {
-        const angle = -Math.PI / 2 + (Math.random() - 0.5) * Math.PI * 1.35;
-        const speed = 3.5 + Math.random() * 8.5;
+    origins.forEach((origin) => {
+      for (let i = 0; i < origin.count; i += 1) {
+        const angle = -Math.PI / 2 + (Math.random() - 0.5) * Math.PI * 1.45;
+        const speed = 3.2 + Math.random() * 9.2;
         const shapes: Particle['shape'][] = ['ribbon', 'star', 'circle'];
         newParticles.push({
-          x: origin.x + (Math.random() - 0.5) * 40,
-          y: origin.y + (Math.random() - 0.5) * 20,
+          x: origin.x + (Math.random() - 0.5) * 48,
+          y: origin.y + (Math.random() - 0.5) * 24,
           vx: Math.cos(angle) * speed,
-          vy: Math.sin(angle) * speed - 1.5,
-          size: 5 + Math.random() * 6.5,
+          vy: Math.sin(angle) * speed - 1.6,
+          size: 5.5 + Math.random() * 7,
           rotation: Math.random() * Math.PI * 2,
-          vRot: (Math.random() - 0.5) * 0.18,
+          vRot: (Math.random() - 0.5) * 0.2,
           color:
             FESTIVE_COLORS[Math.floor(Math.random() * FESTIVE_COLORS.length)],
           shape: shapes[i % shapes.length],
           opacity: 1,
           life: 0,
-          maxLife: 130 + Math.random() * 75,
+          maxLife: 155 + Math.random() * 85,
         });
       }
     });
@@ -122,14 +124,14 @@ export const CelebrationCanvas: React.FC<CelebrationCanvasProps> = ({
         p.life += 1;
         if (p.life >= p.maxLife) return false;
 
-        p.vy += 0.16; // gentle gravity
-        p.vx *= 0.992; // air drag
+        p.vy += 0.145; // gentle gravity
+        p.vx *= 0.99; // air drag
         p.x += p.vx;
         p.y += p.vy;
         p.rotation += p.vRot;
 
         const fadeRatio = p.life / p.maxLife;
-        p.opacity = fadeRatio > 0.72 ? (1 - fadeRatio) / 0.28 : 1;
+        p.opacity = fadeRatio > 0.74 ? (1 - fadeRatio) / 0.26 : 1;
 
         ctx.save();
         ctx.globalAlpha = Math.max(0, p.opacity);
@@ -138,9 +140,14 @@ export const CelebrationCanvas: React.FC<CelebrationCanvasProps> = ({
         ctx.fillStyle = p.color;
 
         if (p.shape === 'ribbon') {
-          ctx.fillRect(-p.size * 0.65, -p.size * 0.3, p.size * 1.3, p.size * 0.6);
+          ctx.fillRect(
+            -p.size * 0.7,
+            -p.size * 0.3,
+            p.size * 1.4,
+            p.size * 0.6
+          );
         } else if (p.shape === 'star') {
-          drawStar(ctx, 0, 0, p.size * 0.8);
+          drawStar(ctx, 0, 0, p.size * 0.85);
         } else {
           ctx.beginPath();
           ctx.arc(0, 0, p.size * 0.42, 0, Math.PI * 2);
