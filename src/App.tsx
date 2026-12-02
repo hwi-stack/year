@@ -55,12 +55,15 @@ function loadSavedState(): RaffleState {
     if (!parsed || !parsed.config || !Array.isArray(parsed.winners)) {
       return INITIAL_STATE;
     }
+    const parsedMax = Math.max(1, Number(parsed.config.maxNumber) || 216);
+    const effectiveMax =
+      parsed.winners.length === 0 && parsedMax === 218 ? 216 : parsedMax;
     return {
       config: {
         minNumber: Math.max(1, Number(parsed.config.minNumber) || 1),
-        maxNumber: Math.max(1, Number(parsed.config.maxNumber) || 218),
+        maxNumber: effectiveMax,
         excludedNumbers: Array.isArray(parsed.config.excludedNumbers)
-          ? parsed.config.excludedNumbers
+          ? parsed.config.excludedNumbers.filter((n) => n <= effectiveMax)
           : [],
       },
       winners: parsed.winners,

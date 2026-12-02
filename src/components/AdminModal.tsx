@@ -268,7 +268,7 @@ export const AdminModal: React.FC<AdminModalProps> = ({
             }`}
           >
             <Hash className="w-4 h-4" />
-            <span>참가 번호 설정 (1–218 수정)</span>
+            <span>참가 번호 설정 (1–216 수정)</span>
           </button>
 
           <button
@@ -334,7 +334,7 @@ export const AdminModal: React.FC<AdminModalProps> = ({
                       htmlFor="max-num-input"
                       className="block text-xs font-semibold text-[#574D40] mb-1.5"
                     >
-                      끝 번호 (기본 218)
+                      끝 번호 (기본 216)
                     </label>
                     <input
                       id="max-num-input"

@@ -145,7 +145,7 @@ export function subscribeToRaffleEvent(
       const data = snapshot.data();
       onConfig({
         minNumber: Number(data.minNumber) || 1,
-        maxNumber: Number(data.maxNumber) || 218,
+        maxNumber: Number(data.maxNumber) || 216,
         excludedNumbers: Array.isArray(data.excludedNumbers)
           ? data.excludedNumbers.map(Number)
           : [],

@@ -7,7 +7,7 @@ import {
 
 export const DEFAULT_CONFIG: RaffleConfig = {
   minNumber: 1,
-  maxNumber: 218,
+  maxNumber: 216,
   excludedNumbers: [],
 };
 
